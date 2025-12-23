@@ -1,0 +1,87 @@
+.card {
+  background: white;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  
+  &.card-border {
+    border: 1px solid var(--gray-200);
+  }
+  
+  &.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg) !important;
+  }
+}
+
+.card-header {
+  padding: 1.5rem 1.5rem 0;
+  margin-bottom: 1rem;
+  
+  .card-title {
+    color: var(--gray-800);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+    line-height: 1.3;
+  }
+  
+  .card-subtitle {
+    color: var(--gray-600);
+    font-size: 0.95rem;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+.card-content {
+  padding: 0 1.5rem 1.5rem;
+}
+
+// Варианты отступов
+.card-padding-sm {
+  .card-header {
+    padding: 1rem 1rem 0;
+  }
+  
+  .card-content {
+    padding: 0 1rem 1rem;
+  }
+}
+
+.card-padding-md {
+  .card-header {
+    padding: 1.5rem 1.5rem 0;
+  }
+  
+  .card-content {
+    padding: 0 1.5rem 1.5rem;
+  }
+}
+
+.card-padding-lg {
+  .card-header {
+    padding: 2rem 2rem 0;
+  }
+  
+  .card-content {
+    padding: 0 2rem 2rem;
+  }
+}
+
+// Варианты теней
+.card-shadow-none {
+  box-shadow: none;
+}
+
+.card-shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
+
+.card-shadow-md {
+  box-shadow: var(--shadow-md);
+}
+
+.card-shadow-lg {
+  box-shadow: var(--shadow-lg);
+}

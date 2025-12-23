@@ -1,0 +1,24 @@
+<button
+  [type]="type"
+  [class]="buttonClasses"
+  [disabled]="disabled || loading"
+  (click)="onClick($event)"
+>
+  <div class="button-content">
+    <!-- Loading spinner -->
+    <div class="spinner" *ngIf="loading"></div>
+    
+    <!-- Icon left -->
+    <span class="icon-left" *ngIf="icon && iconPosition === 'left' && !loading">
+      {{ icon }}
+    </span>
+    
+    <!-- Content -->
+    <ng-content></ng-content>
+    
+    <!-- Icon right -->
+    <span class="icon-right" *ngIf="icon && iconPosition === 'right' && !loading">
+      {{ icon }}
+    </span>
+  </div>
+</button>

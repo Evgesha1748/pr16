@@ -1,0 +1,153 @@
+.edit-profile {
+  animation: slideIn 0.3s ease-out;
+}
+
+.form-errors {
+  background: linear-gradient(135deg, var(--danger), #ff7373);
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-lg);
+  margin-bottom: 2rem;
+  
+  h4 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+  }
+  
+  ul {
+    margin: 0;
+    padding-left: 1.5rem;
+    
+    li {
+      margin: 0.25rem 0;
+    }
+  }
+}
+
+.edit-form {
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .full-width {
+    grid-column: 1 / -1;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  
+  label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--gray-700);
+    font-size: 0.95rem;
+    
+    &[for]::after {
+      content: ' *';
+      color: var(--danger);
+      display: inline;
+    }
+  }
+  
+  input, select, textarea {
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    color: var(--gray-800);
+    background: white;
+    transition: all 0.3s ease;
+    
+    &:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(var(--primary), 0.1);
+    }
+    
+    &:disabled {
+      background: var(--gray-100);
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+    
+    &.ng-invalid.ng-touched {
+      border-color: var(--danger);
+    }
+  }
+  
+  input[type="radio"] {
+    margin-right: 0.5rem;
+  }
+}
+
+.radio-group {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  
+  label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: normal;
+    margin-bottom: 0;
+    
+    input[type="radio"] {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--gray-400);
+      border-radius: 50%;
+      margin-right: 0.5rem;
+      position: relative;
+      cursor: pointer;
+      
+      &:checked {
+        border-color: var(--primary);
+        
+        &::after {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 10px;
+          height: 10px;
+          background: var(--primary);
+          border-radius: 50%;
+        }
+      }
+      
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+    
+    .radio-label {
+      font-weight: normal;
+    }
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--gray-200);
+  margin-top: 2rem;
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}

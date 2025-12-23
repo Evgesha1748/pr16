@@ -1,0 +1,113 @@
+<div class="user-profile-container">
+  
+  <!-- Заголовок с переключением режимов -->
+  <header class="profile-header">
+    <h1>User Profile</h1>
+    
+    <!-- Кнопки навигации - видны только в режиме просмотра -->
+    <div class="mode-switchers" *ngIf="isViewMode">
+      <button class="mode-btn" (click)="switchToEdit()" [disabled]="isLoading()">
+        <span class="mode-icon">✏️</span>
+        <span class="mode-text">Edit Profile</span>
+      </button>
+      <button class="mode-btn" (click)="switchToPassword()" [disabled]="isLoading()">
+        <span class="mode-icon">🔒</span>
+        <span class="mode-text">Change Password</span>
+      </button>
+      <button class="mode-btn" (click)="switchToAvatar()" [disabled]="isLoading()">
+        <span class="mode-icon">📸</span>
+        <span class="mode-text">Upload Avatar</span>
+      </button>
+    </div>
+  </header>
+  
+  <!-- Индикатор загрузки -->
+  <div class="loading-overlay" *ngIf="isLoading()">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
+  
+  <!-- Сообщение об ошибке -->
+  <div class="error-message" *ngIf="error()">
+    <div class="error-content">
+      <span class="error-icon">❌</span>
+      <span class="error-text">{{ error() }}</span>
+      <button class="close-error" (click)="error.set(null)">×</button>
+    </div>
+  </div>
+  
+  <!-- Основной контент с различными подходами к условному рендерингу -->
+  
+  <!-- Подход 1: *ngIf / *ngIf else -->
+  <div *ngIf="isViewMode; else notViewMode">
+    <app-view-profile
+      [user]="user()"
+      (onEdit)="switchToEdit()"
+      (onChangePassword)="switchToPassword()"
+      (onUploadAvatar)="switchToAvatar()"
+    ></app-view-profile>
+  </div>
+  
+  <!-- Подход 2: ngSwitch -->
+  <ng-template #notViewMode>
+    <div [ngSwitch]="viewMode()">
+      
+      <!-- Режим редактирования -->
+      <div *ngSwitchCase="'edit'">
+        <app-edit-profile
+          [user]="user()"
+          [loading]="isLoading()"
+          (onSave)="handleSaveProfile($event)"
+          (onCancel)="switchToView()"
+        ></app-edit-profile>
+      </div>
+      
+      <!-- Режим изменения пароля -->
+      <div *ngSwitchCase="'password'">
+        <app-change-password
+          [loading]="isLoading()"
+          (onSubmit)="handleChangePassword($event)"
+          (onCancel)="switchToView()"
+        ></app-change-password>
+      </div>
+      
+      <!-- Режим загрузки аватара -->
+      <div *ngSwitchCase="'avatar'">
+        <app-upload-avatar
+          [currentAvatar]="user().avatarUrl"
+          [loading]="isLoading()"
+          (onUpload)="handleUploadAvatar($event)"
+          (onCancel)="switchToView()"
+        ></app-upload-avatar>
+      </div>
+    </div>
+  </ng-template>
+  
+  <!-- Демонстрация различных подходов -->
+  <section class="demo-section">
+    <h2>Conditional Rendering Techniques</h2>
+    
+    <!-- Подход 3: Скрытие через [hidden] -->
+    <div [hidden]="!isViewMode" class="technique-demo">
+      <h3>1. [hidden] attribute</h3>
+      <p>This content is hidden using [hidden] attribute when not in view mode</p>
+    </div>
+    
+    <!-- Подход 4: *ngIf с комплексными условиями -->
+    <div *ngIf="isEditMode || isPasswordMode || isAvatarMode" class="technique-demo">
+      <h3>2. *ngIf with complex conditions</h3>
+      <p>This shows when in any edit mode (edit, password, or avatar)</p>
+    </div>
+    
+    <!-- Подход 5: ng-template с ссылками -->
+    <ng-template #loadingTemplate>
+      <div class="loading">Loading...</div>
+    </ng-template>
+    
+    <!-- Подход 6: Условные классы -->
+    <div class="technique-demo" [class.active]="isViewMode">
+      <h3>3. Conditional classes with [class]</h3>
+      <p>This has green border in view mode</p>
+    </div>
+  </section>
+</div>
